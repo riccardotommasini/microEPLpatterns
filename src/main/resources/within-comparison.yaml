@@ -1,0 +1,40 @@
+scenarios:
+  - id: yaml-every-within-expires
+    name: YAML every A -> B within 10s
+    description: B watchers expire before the late B arrives.
+    patternId: every-a-then-b-within
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: A1
+      - time: 2000
+        type: A
+        fields:
+          id: A2
+      - time: 12001
+        type: time
+      - time: 13000
+        type: B
+        fields:
+          id: late-B
+
+  - id: yaml-every-unbounded-keeps-partials
+    name: YAML every A -> B without within
+    description: The same stream keeps both B watchers alive until the late B arrives.
+    patternId: every-a-then-b-unbounded
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: A1
+      - time: 2000
+        type: A
+        fields:
+          id: A2
+      - time: 12001
+        type: time
+      - time: 13000
+        type: B
+        fields:
+          id: late-B

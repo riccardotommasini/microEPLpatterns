@@ -1,0 +1,40 @@
+scenarios:
+  - id: yaml-correlated-every
+    name: YAML correlated every a=A -> b=B(id = a.id)
+    description: B events only complete the watcher created by the A with the same id.
+    patternId: correlated-every-a-then-b
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: customer-1
+      - time: 2000
+        type: A
+        fields:
+          id: customer-2
+      - time: 3000
+        type: B
+        fields:
+          id: customer-2
+      - time: 4000
+        type: B
+        fields:
+          id: customer-1
+
+  - id: yaml-correlated-miss-then-hit
+    name: YAML correlated miss then hit
+    description: A non-matching B leaves the watcher active until a matching B arrives.
+    patternId: correlated-every-a-then-b
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: order-1
+      - time: 2000
+        type: B
+        fields:
+          id: other-order
+      - time: 3000
+        type: B
+        fields:
+          id: order-1

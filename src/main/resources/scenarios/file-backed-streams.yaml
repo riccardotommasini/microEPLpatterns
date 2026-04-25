@@ -1,0 +1,24 @@
+scenarios:
+  - id: yaml-file-long-within
+    name: YAML file-backed long every A -> B within 10s
+    description: A longer stream that shows repeated partial expiration and later completions.
+    patternId: every-a-then-b-within
+    streamFile: streams/long-every-within.csv
+
+  - id: yaml-file-long-correlated
+    name: YAML file-backed long correlated stream
+    description: A longer correlated stream with noise B events and out-of-order completions.
+    patternId: correlated-every-a-then-b
+    streamFile: streams/long-correlated.csv
+
+  - id: yaml-file-long-correlated2
+    name: YAML file-backed long correlated stream
+    description: A longer correlated stream with noise B events and out-of-order completions.
+    patternId: correlated-every-a-then-every-b
+    streamFile: streams/long-correlated.csv
+
+  - id: yaml-file-correlated-every-a-then-every-b-then-every-c
+    name: YAML file-backed correlated every A -> every B -> every C
+    description: A longer correlated stream with repeated B and C events per id, plus noise and out-of-order arrivals.
+    patternId: correlated-every-a-then-every-b-then-every-c
+    streamFile: streams/long-correlated-c.csv

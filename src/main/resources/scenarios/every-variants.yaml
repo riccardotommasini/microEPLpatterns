@@ -1,0 +1,58 @@
+scenarios:
+  - id: yaml-every-a-then-b
+    name: YAML every A -> B
+    description: Multiple A events create concurrent B watchers.
+    patternId: every-a-then-b
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: A1
+      - time: 2000
+        type: A
+        fields:
+          id: A2
+      - time: 3000
+        type: B
+        fields:
+          id: B1
+
+  - id: yaml-every-group-a-then-b
+    name: YAML every (A -> B)
+    description: The grouped every ignores the second A until the first A -> B sequence completes.
+    patternId: every-group-a-then-b
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: A1
+      - time: 2000
+        type: A
+        fields:
+          id: A2
+      - time: 3000
+        type: B
+        fields:
+          id: B1
+      - time: 4000
+        type: B
+        fields:
+          id: B2
+
+  - id: yaml-a-then-every-b
+    name: YAML A -> every B
+    description: A single A opens a persistent B watcher.
+    patternId: a-then-every-b
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: A1
+      - time: 2000
+        type: B
+        fields:
+          id: B1
+      - time: 3000
+        type: B
+        fields:
+          id: B2

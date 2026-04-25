@@ -1,0 +1,32 @@
+scenarios:
+  - id: yaml-inline-every-a-then-every-b-and-c
+    name: YAML inline every A -> every B and C
+    description: The pattern is provided directly as EPL instead of referencing a catalog id.
+    pattern: every a=A -> every b=B and c=C
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: A1
+      - time: 2000
+        type: B
+        fields:
+          id: B1
+      - time: 3000
+        type: C
+        fields:
+          id: C1
+
+  - id: yaml-inline-correlated-within
+    name: YAML inline correlated within
+    description: Inline pattern parsing supports correlated filters and timer:within.
+    pattern: every a=A -> b=B(id=a.id) where timer:within(10.0d)
+    stream:
+      - time: 1000
+        type: A
+        fields:
+          id: order-1
+      - time: 5000
+        type: B
+        fields:
+          id: order-1
